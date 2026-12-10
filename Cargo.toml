@@ -1,40 +1,44 @@
 [package]
-name = "nu_plugin_dcm"
-version = "0.8.0"
-license = "MIT"
-description = "A nushell plugin to parse Dicom files and DICOMweb records"
-homepage = "https://github.com/realcundo/nu_plugin_dcm"
-repository = "https://github.com/realcundo/nu_plugin_dcm"
-readme = "README.md"
-keywords = ["nu", "nushell", "dicom"]
-include = ["src/**/*", "LICENSE", "README.md"]
+  name = "nu_plugin_dcm"
+  version = "0.8.0"
+  license = "MIT"
+  description = "A nushell plugin to parse Dicom files and DICOMweb records"
+  repository = "https://github.com/realcundo/nu_plugin_dcm"
+  readme = "README.md"
+  keywords = ["nu", "nushell", "dicom"]
+  include = ["src/**/*", "LICENSE", "README.md"]
 
-# same as nushell
-edition = "2024"
-rust-version = "1.89.0"
+  # same as nushell
+  edition = "2024"
+  rust-version = "1.89.0"
 
-# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+  # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-snafu = "0.8"                                           # ideally should match dicom
-indexmap = "2.11"                                       # to match the version from nu
-dicom = { version = "0.9.0", default-features = false }
-itertools = "0.14"
+  snafu = "0.9"                                            # ideally should match dicom
+  indexmap = "2.11"                                        # to match the version from nu
+  dicom = { version = "0.10.0", default-features = false }
+  itertools = "0.15"
 
-nu-plugin = "0.108.0"
-nu-protocol = { version = "0.108.0", features = ["plugin"] }
+  nu-plugin = "0.117"
+  nu-protocol = { version = "0.117", features = ["plugin"] }
 
 [dev-dependencies]
-nu-plugin-test-support = "0.108.0"
-nu-command = "0.108.0"
-test-case = "3"
-insta = { version = "1.43", default-features = false, features = ["glob", "redactions", "filters", "ron"] }
+  nu-plugin-test-support = "0.117"
+  nu-command = "0.117"
+  test-case = "3"
+  insta = { version = "1.43", default-features = false, features = [
+    "glob",
+    "redactions",
+    "filters",
+    "ron",
+  ] }
 
 [profile.dev.package]
-insta.opt-level = 3
-similar.opt-level = 3
+  insta.opt-level = 3
+  similar.opt-level = 3
 
 [profile.release]
-lto = true
-opt-level = 2
-codegen-units = 1
+  lto = true
+  opt-level = 2
+  codegen-units = 1

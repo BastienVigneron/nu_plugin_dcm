@@ -101,12 +101,22 @@ fn test_fail_on_extra_parameters() -> Result<(), Box<dyn std::error::Error>> {
 
         let inner_error = labeled_error
             .inner
-            .get(0)
+            .first()
             .expect("Expected an inner error");
 
         dbg!(&inner_error);
-        assert_eq!(inner_error.msg, "Extra positional argument.");
-        assert_eq!(inner_error.help, Some("Usage: dcm {flags} ".to_string()));
+        match inner_error {
+            nu_protocol::ShellError::LabeledError(inner) => {
+                assert_eq!(inner.msg, "Extra positional argument.");
+                assert_eq!(
+                    inner
+                        .help
+                        .as_deref(),
+                    Some("Usage: dcm {flags} ")
+                );
+            }
+            other => panic!("Unexpected inner error: {other:?}"),
+        }
     } else {
         panic!("Unexpected error {:?}", error);
     }

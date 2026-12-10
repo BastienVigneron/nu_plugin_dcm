@@ -1,7 +1,7 @@
 use std::io::Cursor;
 use std::path::{Path, PathBuf};
 
-use crate::dicomweb::{is_dicom_record, DicomWebDump};
+use crate::dicomweb::{DicomWebDump, is_dicom_record};
 use crate::meta::make_row_from_dicom_metadata;
 use crate::reader::{read_dcm_file, read_dcm_stream};
 
@@ -130,7 +130,9 @@ impl PluginCommand for DcmPluginCommand {
         let input_span = input
             .span()
             .unwrap_or(call.head);
-        let input_metadata = input.metadata();
+        let input_metadata = input
+            .metadata_ref()
+            .cloned();
 
         let error_column = call.get_flag::<String>("error")?;
 
