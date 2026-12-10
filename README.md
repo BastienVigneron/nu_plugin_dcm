@@ -1,21 +1,24 @@
 # nu_plugin_dcm
 
+> This is a fork of no more maintained `realcundo/nu_plugin_dcm`
+
 A [nushell](https://www.nushell.sh/) plugin to parse [DICOM](https://en.wikipedia.org/wiki/DICOM) objects.
 
 ## Compatibility Matrix
 
 | nushell version | nu_plugin_dcm version |
-|-----------------|-----------------------|
+| --------------- | --------------------- |
+| 0.117.x         | 0.9.x                 |
 | 0.108.x         | 0.8.x                 |
 | 0.107.x         | 0.5.x                 |
 | 0.106.x         | 0.4.x                 |
 | 0.105.x         | 0.3.2                 |
 | 0.60.x          | 0.1.8                 |
 
-*Also note that this version is not fully compatible with 0.2.x and earlier versions of this plugin. The main difference
+_Also note that this version is not fully compatible with 0.2.x and earlier versions of this plugin. The main difference
 is that `ls *.dcm | dcm name` doesn't work anymore.
 Use `ls *.dcm | dcm`, `ls *.dcm | get name` or `ls *.dcm | select name type | dcm` instead. `dcm name` is now reserved
-for the future to select dicom tags.*
+for the future to select dicom tags._
 
 This plugin is in the early stage of the development. It is usable, but it might not be able to cope
 with all DICOM objects or DICOMweb records. See [Known limitations for details](#known-limitations).
@@ -29,11 +32,11 @@ in [Issues](https://github.com/realcundo/nu_plugin_dcm/issues).
 `dcm` plugin reads its input from single values or from list of values:
 
 - `dcm`: expects a string/filename, file record (must contain `name` and `type`), DICOMweb record, or binary DICOM data
-    - `ls *.dcm | dcm`: process a list of files, resulting in a list of dicom records
-    - `ls *.dcm | select name type | dcm`: process a list of files specified by their filename, resulting in a list of
-      dicom records
-    - `open --raw file.dcm | into binary | dcm`: process a binary stream, resulting in a dicom record
-    - `open dicomweb.json | dcm`: process a dicomweb record, resulting in a dicom record
+  - `ls *.dcm | dcm`: process a list of files, resulting in a list of dicom records
+  - `ls *.dcm | select name type | dcm`: process a list of files specified by their filename, resulting in a list of
+    dicom records
+  - `open --raw file.dcm | into binary | dcm`: process a binary stream, resulting in a dicom record
+  - `open dicomweb.json | dcm`: process a dicomweb record, resulting in a dicom record
 
 See Examples for more details.
 
